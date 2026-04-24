@@ -1,0 +1,493 @@
+\documentclass[oneside,a4paper]{report}
+%\usepackage{showframe}
+%\hoffset = 8.9436619718309859154929577464789pt
+%\voffset = 13.028169014084507042253521126761pt
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%
+    \fancyhf{}
+    \fancyfoot[CE]{College_Name, Department of Computer Engineering 2015}
+    \fancyfoot[RE]{\thepage}
+}
+\pagestyle{fancy}
+\fancyhead{}
+\renewcommand{\headrulewidth}{0pt}
+\footskip = 0.625in
+\cfoot{}
+\rfoot{}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{adjustbox}
+\usepackage{longtable}
+\usepackage[]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows,shapes,snakes,automata,backgrounds,petri}
+
+\usepackage{tabularx}
+
+\usepackage[nottoc,notlot,notlof,numbib]{tocbibind}
+\usepackage[titletoc]{appendix}
+\usepackage{titletoc}
+\renewcommand{\appendixname}{Annexure}
+\renewcommand{\bibname}{References}
+
+\setcounter{secnumdepth}{5}
+
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{multirow}
+
+\usepackage[ruled,vlined]{algorithm2e}
+
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{xcolor}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\onehalfspacing
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Mini Project Report}
+\rhead{AI Text Summarizer}
+\cfoot{\thepage}
+
+\newcommand{\reportfield}[2]{\textbf{#1} & #2 \\}
+
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+\setlength{\parindent}{0mm}
+{\bfseries SAVITRIBAI PHULE PUNE UNIVERSITY \\}
+\vspace*{1\baselineskip}
+{\bfseries A PRELIMINARY PROJECT REPORT ON \\}
+\vspace*{2\baselineskip}
+{\bfseries \fontsize{16}{12} \selectfont AI Text Summarization Tool\\ \vspace*{2\baselineskip}}
+{\fontsize{12}{12} \selectfont SUBMITTED TOWARDS THE
+\\PARTIAL FULFILLMENT OF THE REQUIREMENTS OF \\
+
+\vspace*{2\baselineskip}}
+{\bfseries \fontsize{14}{12} \selectfont BACHELOR OF ENGINEERING (AIML)\\
+\vspace*{1\baselineskip}}
+{\bfseries \fontsize{14}{12} \selectfont BY \\ 
+\vspace*{1\baselineskip}}
+Mr. Aditya A. Bachawe  \hspace{25 mm} Exam No: \\ 
+Mr. Rahul N. Hadpad  \hspace{28 mm} Exam No: \\ 
+Mr. Mandar N. Jadhav  \hspace{27 mm} Exam No: \\ 
+Mr. Shreedarshan M. Nemane  \hspace{14 mm} Exam No:\\
+\vspace*{1\baselineskip}
+{\bfseries \fontsize{14}{12} \selectfont Under The Guidance of}\\
+Prof. M. D. Karad\\
+\vspace{0.15in}
+\fbox{\parbox[c][100pt][c]{100pt}{\centering LOGO}} \\
+\vspace{0.15in}
+{\bfseries \fontsize{14}{12} \selectfont DEPARTMENT OF ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING \\
+\bfseries \fontsize{14}{12} \selectfont LOKNETE GOPINATHJI MUNDE INSTITUTE OF ENGINEERING EDUCATION AND RESEARCH, NASHIK\\
+2025-26\\
+}
+\end{center}
+\end{titlepage}
+
+\clearpage
+
+\begin{titlepage}
+\begin{center}
+\fbox{\parbox[c][100pt][c]{100pt}{\centering LOGO}}
+
+\vspace*{1em}
+
+{\bfseries \fontsize{14}{12} \selectfont \centerline{Loknete Gopinathji Munde Institute of Engineering Education and Research }
+\centerline{Department of ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING}
+\vspace*{3\baselineskip}} 
+
+{\bfseries \fontsize{16}{12} \selectfont \centerline{CERTIFICATE} 
+\vspace*{1\baselineskip}} 
+
+\centerline{This is to certify that the Project Entitled}
+\vspace*{1\baselineskip} 
+
+
+{\bfseries \fontsize{14}{12} \selectfont \centerline{AI Text Summarization Tool}
+\vspace*{1\baselineskip}}
+
+\centerline{Submitted by}
+\vspace*{1\baselineskip} 
+\centerline{Mr. Aditya A. Bachawe \hspace{25 mm} Exam No:} 
+\centerline{Mr. Rahul N. Hadpad  \hspace{28 mm} Exam No:} 
+\centerline{Mr. Mandar N. Jadhav \hspace{27 mm} Exam No:}
+\centerline{Mr. Shreedarshan M. Nemane    \hspace{14 mm}  Exam No:}
+\vspace*{1\baselineskip} 
+is a bonafide work carried out by Students under the supervision of Prof. M. D. Karad and it
+is submitted towards the partial fulfillment of the requirement of Bachelor of Engineering (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING) .\\\\\\
+
+\bgroup
+\def\arraystretch{0.7}
+\begin{tabular}{c c c }
+Prof. M. D. Karad&  \hspace{15 mm} Dr. V. R. Patil& \hspace{15 mm} Dr.K.V.Chandratre\\
+Guide   &  \hspace{15 mm} H.O.D (Co-guide)& \hspace{15 mm} Principal\\
+Dept. of AIML&\hspace{19 mm}Dept. of AIML &  \hspace{15 mm}LoGMIEER
+\end{tabular}
+\egroup
+\end{center}
+\end{titlepage}
+
+\clearpage
+
+\begin{center}
+    {\Large \textbf{Mini Project Report}}\\[0.6em]
+    {\LARGE \textbf{AI Text Summarization Tool}}\\[1.2em]
+\end{center}
+
+\vspace{0.5em}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.30\textwidth} p{0.62\textwidth}}
+\hline
+\reportfield{Institution Name}{Savitribai Phule Pune University}
+\reportfield{Department Name}{Department of Artificial Intelligence and Machine Learning}
+\reportfield{Address}{Loknete Gopinathji Munde Institute of Engineering Education and Research, Nashik}
+\reportfield{Course / Lab Details}{Bachelor of Engineering (AIML) Project}
+\reportfield{Batch / Semester}{2025--26}
+\reportfield{Group Members (Roll No. and Name)}{\begin{tabular}[t]{@{}l@{}}Aditya A. Bachawe\\ Rahul N. Hadpad\\ Mandar N. Jadhav\\ Shreedarshan M. Nemane\end{tabular}}
+\reportfield{Guide / Instructor Name}{Prof. M. D. Karad}
+\reportfield{Project Title}{AI Text Summarization Tool}
+\hline
+\end{tabular}
+\end{center}
+
+\section*{Abstract}
+This mini project presents a simple web-based AI text summarization system designed for academic and general document review use. The application accepts either typed text or uploaded files and produces a shortened version of the content in a clear, readable format. The project is built as a full-stack application with a backend that handles the summarization process and a frontend that provides an easy-to-use interface.
+
+The main purpose of the project is to help users save time while reading long documents. Instead of going through every line of a large text file or PDF, the user can quickly obtain the main ideas and important points. The report focuses on the two core components of the project, backend and frontend, and explains them in a simple project-report style.
+
+\section*{Acknowledgement}
+We would like to express our sincere gratitude to our guide and instructor for the valuable support and encouragement provided throughout the development of this project. We also thank our department and institution for giving us the opportunity to work on a practical project that helped us understand how a complete web application is planned, built, and presented.
+
+This project was a useful learning experience because it combined text processing, web development, and user interface design into one application. The project helped us understand how a problem can be solved in a structured manner by dividing the work into a backend part that processes data and a frontend part that presents the output to the user.
+
+\section*{Project Summary}
+The AI Text Summarization Tool is a document assistance application developed to produce concise summaries from longer content. The tool is intended for users who need quick access to key ideas without spending too much time reading the complete material. It supports basic document handling, gives summary output in a readable form, and presents a clean interface for interaction.
+
+The project is intentionally kept focused on the main user-facing features. It does not include unnecessary complexity, which makes it suitable as a mini project for academic submission. The backend and frontend are the only major components discussed in this report, as they represent the complete working flow of the application.
+
+\section*{1. Introduction}
+
+\subsection*{a. Motivation}
+In many academic and professional settings, large amounts of text need to be understood quickly. Reading every document in full can take considerable time, especially when the aim is only to identify the most important ideas. This project was developed to provide a simple web-based tool that can summarize long text or PDF content into shorter and more useful output. The system focuses on making the process faster, easier to use, and suitable for everyday document review.
+
+\subsection*{b. Objective / Purpose}
+\begin{itemize}[leftmargin=1.5em]
+    \item To build a web application that summarizes text in a clear and concise form.
+    \item To allow users to submit either plain text or uploaded documents.
+    \item To provide a simple interface for selecting the type and length of summary.
+    \item To generate helpful summary results along with a few basic details such as key points and word counts.
+    \item To demonstrate the use of both backend and frontend development in one complete project.
+\end{itemize}
+
+\subsection*{c. Scope of the Project}
+This project mainly consists of two major parts: the backend and the frontend.
+
+The \textbf{backend} is responsible for receiving the user input, processing the text, and producing the summary. It handles the main summarization workflow, checks the input, and prepares the response in a structured format. It also supports file-based input so that users can upload documents instead of typing everything manually.
+
+The \textbf{frontend} provides the user interface of the application. It allows the user to paste text, upload a file, select the summarization mode, and view the generated output in a neat layout. The interface is designed to be easy to understand and suitable for basic academic use.
+
+The scope of the project is limited to the essential features needed for a working summary generator. It does not focus on advanced user accounts, data storage, or complex administrative functions. The main goal is to present a clean full-stack project that shows how a modern web application can combine a server-side processing layer with a responsive client-side interface.
+
+The project is also useful from a learning perspective because it introduces the idea of separating responsibilities in software design. The backend is used for processing and response preparation, while the frontend handles user interaction and presentation. This makes the application easier to maintain and easier to explain in an academic report.
+
+\subsection*{d. Project Overview}
+The project presents a practical solution for reducing large text into shorter, meaningful content. The backend processes the input and produces the summary, while the frontend provides the interface through which the user interacts with the system. This separation of responsibilities makes the application easier to understand and manage.
+
+The user can either paste text directly into the page or upload a document for processing. After the summary is generated, the result is shown in a clear format with supporting details. This makes the application useful for students, teachers, and anyone who wants to review long content more efficiently.
+
+\subsection*{e. Key Features of the System}
+\begin{itemize}[leftmargin=1.5em]
+    \item Simple and user-friendly interface
+    \item Support for both text input and file upload
+    \item Summary generation in different modes
+    \item Display of output in an organized results panel
+    \item Basic metrics to help understand the summary output
+    \item Clean separation between backend processing and frontend presentation
+\end{itemize}
+
+\subsection*{f. Why This Project Is Useful}
+This project is useful because it solves a common problem in a simple way. Long notes, article content, project documents, and reports often contain repeated or less important details. A summarization tool helps reduce this content into a shorter form that can be reviewed more quickly. It is especially helpful for students, teachers, and researchers who often need to scan through large amounts of text in limited time.
+
+The project is also relevant because it demonstrates how modern web applications can be built with a clear division of work. Even though the implementation includes advanced processing behind the scenes, the user experience remains straightforward. This balance between practical functionality and simple usage is one of the strengths of the project.
+
+\section*{Development Process}
+
+The project was developed in a small but structured sequence. First, the overall idea was finalized and the main features were identified. After that, the backend and frontend responsibilities were separated so that the application could be built in a clear and organized way. This helped avoid confusion during development and made the final report easier to explain.
+
+In the next stage, the basic user flow was defined. The project needed to support text input, file upload, summary selection, and result display. Once this flow was decided, the interface and the processing logic were shaped around it. The backend handled the content processing, while the frontend was designed to guide the user through the available options in a simple layout.
+
+After the main functionality was prepared, the project was reviewed as a whole to make sure the application remained understandable and suitable for academic use. The focus throughout the development process was not on building a highly complex system, but on creating a complete and well-presented mini project that could be explained clearly in a report.
+
+\section*{System Analysis}
+
+Before building the application, it is important to understand the general need addressed by the project. Manual summarization of large content can be time-consuming and may lead to inconsistent results depending on who is reading the text. A software-based summarization tool can make the process more uniform and can provide a faster first draft of the important ideas.
+
+\subsection*{Existing Approach}
+In a traditional approach, a person reads the entire document and writes a short summary manually. This method may work for short content, but it becomes difficult when the document is long. It also depends heavily on the reader’s attention and availability.
+
+\subsection*{Proposed Approach}
+The proposed project offers a web application where the user submits the content and receives a summary in return. The process is easier because the tool handles the summarization workflow automatically. The user only needs to provide the content and select the preferred summary settings.
+
+\subsection*{Benefits of the Proposed System}
+\begin{itemize}[leftmargin=1.5em]
+    \item Faster than manual summarization
+    \item Suitable for both pasted text and uploaded documents
+    \item Easy to use for beginners
+    \item Provides a consistent output format
+    \item Useful for academic review and quick reading
+\end{itemize}
+
+\subsection*{Feasibility Overview}
+The project is feasible because it can run on commonly available hardware and software. It does not require specialized devices for basic use. The application is also practical to develop because the frontend and backend technologies are widely supported and easy to set up in a standard development environment. For this reason, the project is suitable for a mini project or lab submission.
+
+\section*{2. Software Requirements}
+
+The following software tools, platforms, languages, and libraries are required for the project:
+
+\begin{longtable}{|p{0.30\textwidth}|p{0.60\textwidth}|}
+\hline
+\textbf{Category} & \textbf{Requirements} \\
+\hline
+Programming Language & Python, JavaScript \\
+\hline
+Backend Framework & FastAPI, Uvicorn \\
+\hline
+Frontend Framework & React, Vite \\
+\hline
+Libraries for Processing & NLTK, scikit-learn, NumPy, Transformers \\
+\hline
+File Handling & pdfminer.six, python-multipart \\
+\hline
+API Communication & Axios \\
+\hline
+Testing Tools & pytest, httpx \\
+\hline
+Development Tools & Visual Studio Code, Git, Node.js, Python 3.10+ \\
+\hline
+Optional Tools & Docker, Docker Compose \\
+\hline
+\end{longtable}
+
+\section*{3. Hardware Requirements}
+
+The project can run on a standard development machine with the following minimum hardware requirements:
+
+\begin{itemize}[leftmargin=1.5em]
+    \item Processor: Dual-core processor or higher
+    \item RAM: 8 GB or more recommended
+    \item Storage: At least 5 GB of free disk space for project files and dependencies
+    \item Display: Standard monitor with a minimum resolution of 1366\,\times\,768
+    \item Internet Connection: Required for first-time setup and model/download installation
+    \item Optional GPU: Helpful for faster model execution, but not mandatory
+\end{itemize}
+
+\section*{Module Description}
+
+The project is divided into two main modules so that the system remains clear and easy to understand.
+
+\subsection*{Backend Module}
+The backend module is the working core of the application. It receives the text or file sent by the user, prepares the content for processing, and generates the final summary. It also checks whether the input is suitable for summarization and returns the result in a structured response.
+
+From a report perspective, the backend can be seen as the part of the project that performs the main work in the background. The user does not interact with it directly, but it is responsible for producing the output that appears on the screen. The backend also supports different summary modes, which makes the project more flexible.
+
+\subsection*{Frontend Module}
+The frontend module is the visible part of the project. It provides the page where the user writes text, uploads a document, and selects summary options. It also displays the generated summary, loading state, and any error messages in a clear manner.
+
+The frontend is important because it determines how easy the system is to use. Even if the backend is powerful, the project would still be difficult to use without a simple interface. In this project, the frontend is designed to keep the overall experience smooth and easy to follow.
+
+\subsection*{Interaction Between Modules}
+The backend and frontend work together as a single application. The frontend collects the user input and sends it to the backend. The backend processes the request and sends the result back. The frontend then displays the final output to the user. This simple exchange forms the complete working cycle of the project.
+
+\section*{4. Implementation Details}
+
+The implementation of the project is divided into two major parts.
+
+\subsection*{a. Backend Implementation}
+The backend is developed using FastAPI. It accepts the user input, processes the content, and returns the summary as a response. The system supports both plain text and uploaded documents. It also prepares additional information such as keywords, summary length, and basic output metrics.
+
+\textbf{Main backend tasks:}
+\begin{itemize}[leftmargin=1.5em]
+    \item Accept user input from the API.
+    \item Check whether the text or file is valid.
+    \item Generate the summary using the selected mode.
+    \item Return the summary in a structured response.
+    \item Provide basic output details for the user.
+\end{itemize}
+
+\textbf{Sample backend structure:}
+\begin{verbatim}
+POST /summarize/text  -> summarize plain text
+POST /summarize/file  -> summarize uploaded PDF or text file
+GET  /health          -> check service status
+\end{verbatim}
+
+\subsection*{b. Backend Working in Simple Terms}
+When a user submits content, the backend first checks whether the input is valid. If the input is acceptable, the system prepares the content and creates the summary. In some cases, it also produces supporting information such as keywords and summary statistics. The goal is to make the result useful and easy to understand rather than overwhelming the user with unnecessary detail.
+
+The backend also helps maintain consistency. Since the summary is generated through a controlled workflow, the response follows the same general pattern each time. This makes the output more predictable and suitable for project demonstration.
+
+\subsection*{c. Frontend Implementation}
+The frontend is developed using React and Vite. It offers a simple and modern interface where the user can enter text, upload a file, choose the summary mode, and see the final result. The page is divided into clear sections so that the process remains easy to follow.
+
+\textbf{Main frontend tasks:}
+\begin{itemize}[leftmargin=1.5em]
+    \item Provide a text input area and file upload option.
+    \item Allow selection of summary mode and summary length.
+    \item Show loading, error, and result states.
+    \item Display the generated summary and basic metrics.
+    \item Keep the interface clean and easy to use.
+\end{itemize}
+
+\textbf{Sample frontend structure:}
+\begin{verbatim}
+Home Page
+  -> Input area
+  -> File upload section
+  -> Summary options
+  -> Result display panel
+\end{verbatim}
+
+\subsection*{d. Frontend Working in Simple Terms}
+The frontend gives the project its user-facing appearance. It lets the user choose whether to type content manually or upload a file. After the user selects the required options and starts the process, the interface displays the final summary in a well-arranged result panel.
+
+The page is built to keep the workflow simple. Important actions such as loading the example, resetting the form, or starting summarization are available in a clear place. This makes the application easier to use during a demonstration or practical evaluation.
+
+\subsection*{e. Output Description / Screenshots}
+The application output is displayed on the same page after the summary is generated. The result area shows the final summarized text, selected key points, and supporting details such as word count and processing information.
+
+In normal use, the backend receives the request first and prepares the response, after which the frontend displays the result to the user. This interaction creates a smooth flow from input to output and gives the application a complete full-stack behavior.
+
+\subsection*{f. Project Flow}
+\begin{enumerate}[leftmargin=1.8em]
+    \item The user opens the frontend page.
+    \item The user enters text or uploads a file.
+    \item The user selects the required summary options.
+    \item The request is sent to the backend.
+    \item The backend processes the content and prepares the summary.
+    \item The response is returned and shown on the screen.
+\end{enumerate}
+
+\subsection*{g. User Guide}
+\begin{enumerate}[leftmargin=1.8em]
+    \item Open the application in the browser.
+    \item Choose whether to paste text or upload a file.
+    \item Select the summary mode and length.
+    \item Click the summarize button to begin processing.
+    \item Wait for the result to appear on the page.
+    \item Read the summary and the displayed details.
+\end{enumerate}
+
+\subsection*{h. Screenshots and Output Notes}
+For final submission, the report should include screenshots of the main application screens. These may include the home page, the input section, and the output panel where the summary appears. The screenshots help the reader understand the visual layout of the system and show that the project works as described.
+
+The output is expected to show the summarized text in a clear and organized way. In addition, the user may see a few helpful details such as word count and summary-related information. This makes the result more informative and more suitable for academic presentation.
+
+If screenshots are required in the final submission, the following placeholders can be replaced with actual images from the running application:
+
+\begin{center}
+\fbox{\parbox{0.85\textwidth}{\centering Insert Screenshot 1: Home page / input screen}}\\[1em]
+\fbox{\parbox{0.85\textwidth}{\centering Insert Screenshot 2: Generated summary output}}\\[1em]
+\fbox{\parbox{0.85\textwidth}{\centering Insert Screenshot 3: File upload or metrics view}}
+\end{center}
+
+\section*{5. Testing and Observations}
+
+The project was checked using basic functional testing to ensure that the main features work as expected. Text input, file upload, summary generation, and result display were all verified during development.
+
+The testing was primarily practical and user-oriented. The focus was on confirming that the main workflow from input to output behaves correctly. Special attention was given to making sure the application remains understandable and that the results appear in the correct place after processing.
+
+\begin{itemize}[leftmargin=1.5em]
+    \item The backend responds correctly to valid summary requests.
+    \item The frontend accepts user input and displays results in a readable format.
+    \item Error messages appear when the input is incomplete or invalid.
+    \item The interface remains simple and responsive during normal use.
+    \item The output is suitable for general academic and demonstration purposes.
+\end{itemize}
+
+\subsection*{Observations}
+The project shows that a small but well-organized full-stack application can solve a practical problem in a neat way. The output is useful for quick reading, and the interface keeps the overall experience simple. The combination of text input, file upload, and summary display gives the project enough functionality to feel complete without making it too complicated.
+
+The observations also show that the report can be understood easily by readers who are not looking for deep technical detail. This is helpful for academic evaluation because the project can be explained in clear language while still showing the actual working flow of the application.
+
+\subsection*{Sample Usage Scenarios}
+\begin{itemize}[leftmargin=1.5em]
+    \item A student can use the tool to shorten lecture notes before revision.
+    \item A teacher can use it to quickly review a long article or assignment submission.
+    \item A researcher can use it to get a quick overview of a document before reading it in full.
+\end{itemize}
+
+\subsection*{Discussion}
+The project is effective because it focuses on a common need and presents a direct solution. Many users do not need a highly advanced reading tool when they are only looking for the main points of a document. In such situations, a summarization application is helpful because it reduces the effort required to understand the content.
+
+The application also works well as a learning project. It shows how a frontend can collect user input in a friendly way and how a backend can handle the actual processing in the background. This makes the project suitable both for practical use and for academic explanation.
+
+\section*{6. Advantages}
+
+\begin{itemize}[leftmargin=1.5em]
+    \item Saves time by reducing long content into a shorter form.
+    \item Works with both text and uploaded files.
+    \item Provides a neat and simple user interface.
+    \item Separates backend processing from frontend presentation.
+    \item Suitable for academic demonstrations and learning purposes.
+\end{itemize}
+
+\section*{7. Limitations and Future Scope}
+
+Like any mini project, this application has a few limitations. It is designed mainly for small to medium-level usage and demonstration. Very large documents may take longer to process, and the quality of the summary can vary depending on the nature of the input. The project also does not include user accounts or saved history, which keeps the system simple but limits personalization.
+
+\subsection*{Limitations}
+\begin{itemize}[leftmargin=1.5em]
+    \item The system is meant for general academic use rather than enterprise-scale workloads.
+    \item The output quality depends on the input text and document structure.
+    \item The project does not store previous summaries.
+    \item Advanced collaboration features are not included.
+\end{itemize}
+
+\subsection*{Future Scope}
+\begin{itemize}[leftmargin=1.5em]
+    \item Add a history page for previously generated summaries.
+    \item Improve the user interface with more detailed result views.
+    \item Support more file types and languages.
+    \item Add options for sharing or downloading summaries in multiple formats.
+    \item Include progress indicators for longer processing tasks.
+\end{itemize}
+
+\section*{8. Result Summary}
+
+The final result of the project is a working web application that can summarize content and present the result in a readable form. The backend and frontend work together smoothly, which allows the application to function as a complete mini project. The project is appropriate for academic submission because it shows both implementation effort and clear presentation.
+
+The report also demonstrates that the project has a practical purpose. It is not only a demonstration of code, but also a solution to a common problem of reading and understanding large amounts of text. This makes the project relevant, easy to explain, and suitable for a formal report.
+
+\section*{References}
+
+\begin{itemize}[leftmargin=1.5em]
+    \item FastAPI documentation for backend framework guidance.
+    \item React and Vite documentation for frontend development support.
+    \item NLTK, scikit-learn, and Transformers documentation for text processing concepts.
+    \item Project README and source code structure for implementation reference.
+\end{itemize}
+
+\section*{9. Conclusion}
+
+This mini project successfully demonstrates a complete text summarization application built with a backend and a frontend. The backend manages the summarization process, while the frontend provides a simple interface for user interaction. Together, they form a useful academic project that shows how web technologies can be combined to solve a practical problem.
+
+The project produces concise summaries from text or uploaded files and presents the results in an organized format. Its relevance lies in helping users save time and understand long content more easily. Overall, the project serves as a good example of a modern full-stack application developed for learning and demonstration purposes.
+
+The project also shows the value of a clear development structure. By keeping the backend and frontend separate, the application becomes easier to understand, explain, and maintain. This is a useful approach for mini projects because it allows the report to highlight both technical work and practical use in a balanced way.
+
+The overall outcome of the project is a complete academic demonstration of a modern web application. The report now includes the main project idea, the system analysis, the required software and hardware, the implementation flow, testing notes, advantages, limitations, future scope, and final references. These additions make the report more complete and better suited for a formal submission.
+
+\vspace{1em}
+
+\textbf{Final Remark:} The report can be finalized by filling in the institution details, member information, guide name, and adding screenshots from the actual application.
+
+\end{document}

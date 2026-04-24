@@ -1,0 +1,44 @@
+.text-input-wrap { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.text-input-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.text-input-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  letter-spacing: 0.01em;
+}
+
+.text-input-counters {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.75rem;
+}
+
+.char-count { color: var(--clr-text-dim); }
+
+.word-count--idle   { color: var(--clr-text-dim); }
+.word-count--ok     { color: var(--clr-accent); }
+.word-count--warn   { color: var(--clr-warning); }
+.word-count--error  { color: var(--clr-error); }
+
+.text-input-area {
+  min-height: 220px;
+  line-height: 1.65;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.text-input-area--ok    { border-color: var(--clr-accent) !important; }
+.text-input-area--warn  { border-color: var(--clr-warning) !important; }
+.text-input-area--error { border-color: var(--clr-error) !important; }
+
+.text-input-hint {
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+.text-input-hint--warn  { color: var(--clr-warning); }
+.text-input-hint--error { color: var(--clr-error); }

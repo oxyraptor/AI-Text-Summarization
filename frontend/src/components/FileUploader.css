@@ -1,0 +1,39 @@
+.file-uploader {
+  border: 2px dashed var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  cursor: pointer;
+  transition: all 200ms ease;
+  position: relative;
+  text-align: center;
+  background: var(--clr-surface);
+}
+.file-uploader:hover:not(.file-uploader--filled) {
+  border-color: var(--clr-primary);
+  background: rgba(124, 106, 247, 0.04);
+}
+.file-uploader--drag {
+  border-color: var(--clr-primary);
+  background: rgba(124, 106, 247, 0.08);
+  box-shadow: var(--shadow-glow);
+}
+.file-uploader--filled { border-style: solid; border-color: var(--clr-accent); cursor: default; }
+
+.file-input-hidden { display: none; }
+
+.file-upload-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+.file-prompt-text { color: var(--clr-text); font-size: 0.9rem; margin-bottom: 0.25rem; }
+.file-prompt-sub  { color: var(--clr-text-dim); font-size: 0.78rem; }
+
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+}
+.file-icon { font-size: 1.75rem; }
+.file-meta { flex: 1; }
+.file-name { font-weight: 600; font-size: 0.875rem; color: var(--clr-text); display: block; word-break: break-all; }
+.file-size { font-size: 0.75rem; color: var(--clr-text-muted); }
+.file-clear { margin-left: auto; }
+.file-error { color: var(--clr-error); font-size: 0.78rem; margin-top: 0.5rem; }

@@ -1,0 +1,15 @@
+.action-btn--success {
+  color: var(--clr-accent) !important;
+  border-color: var(--clr-accent) !important;
+}
+
+.download-wrap { display: flex; align-items: center; gap: 0.25rem; }
+
+.download-format {
+  width: auto;
+  font-size: 0.78rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  height: 100%;
+}

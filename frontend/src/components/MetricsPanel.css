@@ -1,0 +1,43 @@
+.metrics-panel { margin-top: var(--sp-6); }
+.metrics-title { font-size: 1rem; font-weight: 700; margin-bottom: var(--sp-4); }
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--sp-3);
+}
+
+.metric-card {
+  padding: var(--sp-4);
+  border-radius: var(--radius);
+  border: 1px solid var(--clr-border);
+  background: var(--clr-surface-2);
+  text-align: center;
+}
+
+.metric-card--blue   { border-color: rgba(59, 130, 246, 0.35); }
+.metric-card--green  { border-color: rgba(74, 222, 128, 0.35); }
+.metric-card--purple { border-color: rgba(124, 106, 247, 0.35); }
+.metric-card--yellow { border-color: rgba(245, 158, 11, 0.35);  }
+
+.metric-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  background: linear-gradient(135deg, var(--clr-primary), var(--clr-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.metric-label { font-size: 0.72rem; font-weight: 600; color: var(--clr-text-muted); margin-top: 0.2rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.metric-sub   { font-size: 0.68rem; color: var(--clr-text-dim); margin-top: 0.1rem; }
+
+/* ROUGE */
+.rouge-scores { margin-top: var(--sp-5); border-top: 1px solid var(--clr-border); padding-top: var(--sp-4); }
+.rouge-scores h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--clr-text-muted); margin-bottom: var(--sp-3); }
+.rouge-grid { display: flex; flex-direction: column; gap: var(--sp-2); }
+.rouge-item { display: flex; align-items: center; gap: var(--sp-3); }
+.rouge-key { font-size: 0.72rem; font-weight: 700; color: var(--clr-primary); min-width: 3.5rem; }
+.rouge-bar-wrap { flex: 1; background: var(--clr-surface-2); border-radius: 9999px; height: 6px; overflow: hidden; }
+.rouge-bar { height: 100%; background: linear-gradient(90deg, var(--clr-primary), var(--clr-accent)); border-radius: 9999px; transition: width 600ms ease; }
+.rouge-val { font-size: 0.72rem; color: var(--clr-text-muted); min-width: 2.5rem; text-align: right; }
